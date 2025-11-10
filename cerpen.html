@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerpen MCC | Metamorph Creative Crew</title>
+    <link rel="icon" type="image/png" href="logo-mcc.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-inner">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo-mcc.png" alt="Logo MCC" class="logo-image">
+                </a>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html#beranda">Beranda</a></li>
+                    <li><a href="index.html#artikel">Artikel</a></li>
+                    <li><a href="index.html#kreasi">Kreasi</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="cerpen-list" class="content-section cerpen-section fade-target">
+        <div class="wrapper">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="900" data-aos-delay="300">Kumpulan Cerita Pendek</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="420">Fiksi singkat yang mengundang imajinasi dari anggota Divisi Penulisan MCC.</p>
+
+            <div class="cerpen-grid">
+                
+                <div class="cerpen-card fade-target" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="450">
+                    <div class="card-header">
+                        <span class="genre">Misteri</span>
+                        <p class="reading-time">~ 5 Menit</p>
+                    </div>
+                    <h3>Lorong Waktu di Perpustakaan</h3>
+                    <p class="author">Oleh: Hafid Ardiansyah</p>
+                    <div class="excerpt">
+                        <p>Kisah ini dimulai saat seorang siswa menemukan buku usang di sudut perpustakaan sekolah. Buku itu membawanya pada perjalanan waktu yang tak terduga...</p>
+                    </div>
+                    <a href="cerpen-detail-1.html" class="read-more">Baca Cerpen Lengkap »</a>
+                </div>
+
+                <div class="cerpen-card fade-target" style="transition-delay: 0.1s;" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                    <div class="card-header">
+                        <span class="genre">Fiksi Ilmiah</span>
+                        <p class="reading-time">~ 8 Menit</p>
+                    </div>
+                    <h3>Planet Tanpa Suara</h3>
+                    <p class="author">Oleh: Oktavia Christanti</p>
+                    <div class="excerpt">
+                        <p>Di tahun 2045, komunikasi non-verbal adalah satu-satunya cara bertahan hidup di koloni Mars. Seorang anak muda harus melanggar aturan ini demi cinta pertamanya...</p>
+                    </div>
+                    <a href="#" class="read-more coming-soon-link">Baca Cerpen Lengkap »</a>
+                </div>
+                
+                <div class="cerpen-card fade-target" style="transition-delay: 0.2s;" data-aos="fade-up" data-aos-duration="1300" data-aos-delay="550">
+                    <div class="card-header">
+                        <span class="genre">Romansa</span>
+                        <p class="reading-time">~ 6 Menit</p>
+                    </div>
+                    <h3>Janji di Bawah Pohon Beringin</h3>
+                    <p class="author">Oleh: Salma Aini</p>
+                    <div class="excerpt">
+                        <p>Cerita tentang dua sahabat yang janji bertemu setiap tahun di tempat favorit mereka, namun salah satu dari mereka tak pernah datang di tahun terakhir...</p>
+                    </div>
+                    <a href="#" class="read-more coming-soon-link">Baca Cerpen Lengkap »</a>
+                </div>
+                
+            </div> 
+            
+            <div class="center-button-area">
+                <a href="#" class="cta-button-secondary">Lihat Semua Cerpen</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <div id="comingSoonModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>🏗️ Sedang Dikerjakan!</h2>
+            <p>Cerpen ini akan segera hadir dengan kisah-kisah menarik dari MCC.</p>
+            <p>Tim kami sedang menyusun konten terbaik. Mohon tunggu sebentar ya!</p>
+            <p class="modal-slogan">Salam MCC!</p>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="wrapper footer-inner">
+            <div class="footer-col footer-brand">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="logo-mcc.png" alt="Logo MCC Footer" class="footer-logo-image">
+                </a>
+                <p>Melangkah Bersama Kami! Salam MCC!</p>
+            </div>
+            <div class="footer-col footer-nav">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#beranda">Beranda</a></li>
+                    <li><a href="index.html#artikel">Artikel</a></li>
+                    <li><a href="index.html#kreasi">Kreasi</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-contact">
+                <h4>Kontak Kami</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/metacc_kanusa/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p class="copyright">&copy; 2025 Metamorph Creative Crew. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Fungsi untuk membuka modal
+        function openModal() {
+            document.getElementById('comingSoonModal').style.display = 'block';
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('comingSoonModal').style.display = 'none';
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            // --- Kontrol Burger Menu ---
+            function toggleMenu() {
+                mainNav.classList.toggle('is-open');
+                menuToggle.classList.toggle('is-active'); 
+            }
+            menuToggle.addEventListener('click', toggleMenu);
+
+            // Tutup menu saat link navigasi diklik
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (mainNav.classList.contains('is-open')) {
+                        toggleMenu();
+                    }
+                });
+            });
+            
+            // --- Kontrol Modal Pop-up Cerpen ---
+            // Target semua link dengan kelas 'coming-soon-link'
+            const comingSoonLinks = document.querySelectorAll('.coming-soon-link');
+
+            comingSoonLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    // Mencegah tautan bekerja normal
+                    event.preventDefault(); 
+                    
+                    // Panggil fungsi untuk menampilkan modal
+                    openModal();
+                });
+            });
+
+            // Tutup modal ketika pengguna mengklik di luar kotak konten
+            window.onclick = function(event) {
+                const modal = document.getElementById('comingSoonModal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+</body>
+</html>

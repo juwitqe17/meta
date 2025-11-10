@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puisi MCC | Metamorph Creative Crew</title>
+    <link rel="icon" type="image/png" href="logo-mcc.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-inner">
+           <div class="logo">
+                <a href="index.html">
+                    <img src="logo-mcc.png" alt="Logo MCC" class="logo-image">
+                </a>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html#beranda">Beranda</a></li>
+                    <li><a href="index.html#artikel">Artikel</a></li>
+                    <li><a href="index.html#kreasi">Kreasi</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="puisi-list" class="content-section puisi-section">
+        <div class="wrapper">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="900" data-aos-delay="300"> Kumpulan Puisi Pilihan</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350">Karya kata yang melampaui batas dari anggota Divisi Penulisan MCC.</p>
+
+            <div class="puisi-grid">
+                
+                <div class="puisi-card fade-target" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="400">
+                    <h3>Senja di Pelupuk Waktu</h3>
+                    <p class="author">Oleh: Juwita Serina P. </p>
+                    <div class="excerpt">
+                        <p>Senja merangkai kisah, di mana waktu berhenti sejenak. Menyisakan rona jingga yang melukiskan rindu tak bertepi. Kita hanyalah penonton...</p>
+                    </div>
+                    <a href="puisi-detail-1.html" class="read-more">Baca Puisi Lengkap »</a>
+                </div>
+
+                <div class="puisi-card fade-target" style="transition-delay: 0.1s;" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="450">
+                    <h3>Kota yang Tak Pernah Tidur</h3>
+                    <p class="author">Oleh: Nurlailatiz Zahrokh</p>
+                    <div class="excerpt">
+                        <p>Beton-beton tinggi menjulang, saksi bisu kelelahan yang tak kunjung padam. Lampu jalan menari-nari, mengiringi sunyi dalam hiruk pikuk...</p>
+                    </div>
+                    <a href="#" class="read-more coming-soon-link">Baca Puisi Lengkap »</a>
+                </div>
+                
+                <div class="puisi-card fade-target" style="transition-delay: 0.2s;" data-aos="fade-up" data-aos-duration="1300" data-aos-delay="500">
+                    <h3>Akar dan Angin</h3>
+                    <p class="author">Oleh: Dhaniar W. Rizky</p>
+                    <div class="excerpt">
+                        <p>Aku adalah akar yang mencoba kuat, menahan badai yang bernama kehidupan. Sementara engkau, hanya angin yang lewat, membawa aroma kenangan...</p>
+                    </div>
+                    <a href="#" class="read-more coming-soon-link">Baca Puisi Lengkap »</a>
+                </div>
+                
+                <div class="puisi-card fade-target" style="transition-delay: 0.3s;" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="550">
+                    <h3>Aksara yang Hilang</h3>
+                    <p class="author">Oleh: Azwa Oktaviana S.</p>
+                    <div class="excerpt">
+                        <p>Bait-bait sunyi bertebaran, mencari makna yang telah lama pergi. Di antara buku-buku usang, kita temukan kembali bahasa yang terlupakan...</p>
+                    </div>
+                    <a href="#" class="read-more coming-soon-link">Baca Puisi Lengkap »</a>
+                </div>
+                
+            </div> 
+            
+            <div class="center-button-area">
+                <a href="#" class="cta-button-secondary">Lihat Arsip Puisi Terbaru</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <div id="comingSoonModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>🏗️ Sedang Dikerjakan!</h2>
+            <p>Puisi ini akan segera hadir dengan keindahan kata-kata dari MCC.</p>
+            <p>Tim kami sedang menyusun konten terbaik. Mohon tunggu sebentar ya!</p>
+            <p class="modal-slogan">Salam MCC!</p>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="wrapper footer-inner">
+            <div class="footer-col footer-brand">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="logo-mcc.png" alt="Logo MCC Footer" class="footer-logo-image">
+                </a>
+                <p>Melangkah Bersama Kami! Salam MCC!</p>
+            </div>
+            <div class="footer-col footer-nav">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#beranda">Beranda</a></li>
+                    <li><a href="index.html#artikel">Artikel</a></li>
+                    <li><a href="index.html#kreasi">Kreasi</a></li>
+                    <li><a href="index.html#tentang">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-contact">
+                <h4>Kontak Kami</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/metacc_kanusa/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-area">
+            <p class="copyright">&copy; 2025 Metamorph Creative Crew. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Fungsi untuk membuka modal
+        function openModal() {
+            document.getElementById('comingSoonModal').style.display = 'block';
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('comingSoonModal').style.display = 'none';
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            // --- Kontrol Burger Menu ---
+            function toggleMenu() {
+                mainNav.classList.toggle('is-open');
+                menuToggle.classList.toggle('is-active'); 
+            }
+            menuToggle.addEventListener('click', toggleMenu);
+
+            // Tutup menu saat link navigasi diklik
+            const navLinks = mainNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (mainNav.classList.contains('is-open')) {
+                        toggleMenu();
+                    }
+                });
+            });
+            
+            // --- Kontrol Modal Pop-up Puisi ---
+            // Target semua link dengan kelas 'coming-soon-link'
+            const comingSoonLinks = document.querySelectorAll('.coming-soon-link');
+
+            comingSoonLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    // Mencegah tautan bekerja normal
+                    event.preventDefault(); 
+                    
+                    // Panggil fungsi untuk menampilkan modal
+                    openModal();
+                });
+            });
+
+            // Tutup modal ketika pengguna mengklik di luar kotak konten
+            window.onclick = function(event) {
+                const modal = document.getElementById('comingSoonModal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+</body>
+</html>

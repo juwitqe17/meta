@@ -1,0 +1,1196 @@
+html {scroll-behavior: smooth;}
+
+/* GLOBAL RESET & FONT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Menggunakan font Poppins seperti yang Anda definisikan */
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    /* Menggunakan Putih Off-White untuk latar belakang body */
+    background-color: var(--color-light); 
+    color: var(--color-bg-dark); 
+    scroll-behavior: smooth;
+}
+
+/* BRAND COLORS - DITINGKATKAN */
+:root {
+    --color-bg-dark: #121212; /* Hampir Hitam (Latar Footer) */
+    --color-dark-navy: #1f3044; /* Navy Lebih Kalem (Latar Nav, Artikel) */
+    --color-accent: #e74c3c;    /* MERAH (Aksen, Link) */
+    --color-gold: #ffc72c;      /* EMAS (Highlight, Hover) */
+    --color-light: #f4f4f4;     /* Putih Off-white (Teks Terang, Latar Body) */
+    --page-max-width: 1250px;
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08); /* Bayangan umum */
+}
+
+/* WRAPPER GLOBAL (PEMBATAS AGAR TIDAK FULL LAYAR) */
+.wrapper {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* ======================================= */
+/* 1. NAVIGATION BAR - DITINGKATKAN */
+/* ======================================= */
+.main-header {
+    background-color: var(--color-dark-navy);
+    color: var(--color-light);
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /* Menambahkan Bayangan */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+}
+
+.nav-inner {
+    width: 100%;
+    max-width: var(--page-max-width);
+    padding: 0 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.9em; 
+    font-weight: 800; 
+    letter-spacing: 1px;
+    color: var(--color-gold); /* Menjadikan logo berwarna emas */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li a {
+    color: var(--color-light);
+    text-decoration: none;
+    padding: 10px 0;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s, letter-spacing 0.3s;
+    position: relative;
+}
+
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; 
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 0;
+    height: 3px;
+    background-color: var(--color-gold);
+    transition: width 0.4s ease-out;
+}
+
+.main-nav ul li a:hover {
+    color: var(--color-gold);
+    letter-spacing: 0.5px;
+}
+
+.main-nav ul li a:hover::after {
+    width: 100%;
+}
+
+.logo {
+    /* Menghapus gaya font lama jika ada, fokus pada penampung gambar */
+    height: 100%; /* Pastikan logo mengambil tinggi penuh nav-inner */
+    display: flex;
+    align-items: center;
+}
+
+.logo a {
+    display: block;
+    line-height: 0; /* Menghilangkan spasi ekstra jika link teks */
+}
+
+.logo-image {
+    height: 40px; /* Atur tinggi logo */
+    width: auto; 
+    transition: transform 0.3s ease;
+}
+
+/* Jika Anda ingin logo terlihat lebih kecil saat di-scroll (jika ada script scroll effect) */
+.main-header.scrolled .logo-image {
+    height: 35px; 
+}
+
+/* ======================================= */
+/* 1. NAVIGATION BAR - DITINGKATKAN (Burger Menu) */
+/* ======================================= */
+
+/* --- 1a. Tampilan Burger Button --- */
+.menu-toggle {
+    display: none; /* Default: Sembunyikan di layar besar */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001; /* Pastikan di atas semua */
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--color-gold);
+    transition: all 0.3s ease-in-out;
+    border-radius: 2px;
+}
+
+/* --- 1b. Efek Animasi Tombol saat Terbuka (optional) --- */
+.menu-toggle.is-active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.is-active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.is-active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- 1c. Tampilan Navigasi Saat Mobile --- */
+@media (max-width: 768px) {
+    
+    /* Tampilkan tombol burger */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Sembunyikan navigasi utama secara default di mobile */
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 60px; /* Sesuaikan dengan tinggi header Anda */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-dark-navy); 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        z-index: 1000;
+        padding-bottom: 20px;
+        transform: translateY(-10px); /* Efek slide */
+        opacity: 0;
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    
+    /* Tampilan menu saat kelas 'is-open' ditambahkan oleh JS */
+    .main-nav.is-open {
+        display: block;
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Tata letak menu dalam mode mobile (vertikal) */
+    .main-nav ul {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+    }
+
+    .main-nav ul li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .main-nav ul li:last-child {
+        border-bottom: none;
+    }
+
+    .main-nav ul li a {
+        display: block; /* Agar seluruh area list bisa diklik */
+        margin: 0;
+        padding: 15px 0;
+    }
+    
+    .main-nav ul li a::after {
+        content: none; /* Hilangkan garis bawah hover di mobile */
+    }
+}
+
+
+/* ======================================= */
+/* 2. HERO SECTION */
+/* ======================================= */
+.hero-section {
+    /* HAPUS PROPERTI BACKGROUND LAMA DI SINI */
+    
+    /* Tambahkan OVERLAY gelap agar teks terbaca */
+    position: relative; 
+    /* Gunakan pseudo-element untuk overlay */
+    
+    color: var(--color-light);
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    text-align: left;
+    min-height: 92vh; 
+    padding: 0 50px; 
+    overflow: hidden; /* Penting untuk menyembunyikan gambar yang tidak terlihat */
+}
+
+/* Pseudo-element untuk overlay gelap */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ganti nilai alpha (0.6) jika Anda ingin lebih gelap/terang */
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 1; /* Pastikan overlay di atas gambar tapi di bawah teks */
+}
+
+/* Pastikan teks berada di atas overlay */
+.hero-content {
+    z-index: 2; 
+    position: relative; /* Penting agar z-index bekerja */
+    /* ... CSS lama lainnya ... */
+}
+
+/* Container Slideshow: Posisi di belakang semua elemen lain */
+.slideshow-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%; /* Total lebar: 3 foto x 100% */
+    height: 100%;
+    z-index: 0; 
+    
+    /* ANIMASI: Ganti 18s dengan (jumlah_foto * durasi_per_foto) */
+    animation: slide-scroll 10s infinite ease-in-out; 
+}
+
+/* Setiap Foto/Slide */
+.slide {
+    width: calc(100% / 3); /* Lebar 1/3 dari 300% */
+    height: 100%;
+    float: left; /* Atur foto bersebelahan */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* KEYFRAMES: Menentukan pergerakan */
+@keyframes slide-scroll {
+    /* FOTO 1 */
+    0% { transform: translateX(0); } /* Mulai */
+    27% { transform: translateX(0); } /* Tahan 27% waktu */
+    
+    /* FOTO 2 */
+    33% { transform: translateX(-33.3333%); } /* Bergeser ke kiri (Foto 2 masuk) */
+    60% { transform: translateX(-33.3333%); } /* Tahan */
+    
+    /* FOTO 3 */
+    66% { transform: translateX(-66.6666%); } /* Bergeser lagi (Foto 3 masuk) */
+    93% { transform: translateX(-66.6666%); } /* Tahan */
+    
+    /* Kembali ke FOTO 1 */
+    100% { transform: translateX(0); }
+}
+
+
+/* ======================================= */
+/* 3. CONTENT SECTIONS */
+/* ======================================= */
+.content-section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 2.8em;
+    font-weight: 700;
+    color: var(--color-dark-navy); /* Menggunakan dark-navy agar kontras dengan latar terang */
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+    font-style: italic;
+    color: #777;
+}
+
+
+/* ======================================= */
+/* 4. KREASI GRID - DITINGKATKAN */
+/* ======================================= */
+a{
+    text-decoration: none;
+}
+
+#kreasi {
+    background-color: var(--color-light);
+}
+
+.kreasi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Lebar min dinaikkan */
+    gap: 40px; 
+    padding: 0 40px;
+}
+
+.kreasi-item {
+    height: 380px; /* Sedikit lebih tinggi */
+    border-radius: 12px; 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform .4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transisi lebih halus */
+    box-shadow: 0 15px 30px rgba(0,0,0,.2); /* Bayangan lebih dalam */
+}
+
+.kreasi-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    transition: background .3s;
+}
+
+.kreasi-item:hover {
+    transform: translateY(-8px);
+}
+
+/* Menjadikan overlay lebih gelap saat hover */
+.kreasi-item:hover::before {
+    background: rgba(0, 0, 0, 0.85); 
+}
+
+.kreasi-item h3 {
+    color: var(--color-gold);
+    z-index: 2;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.8em; 
+    padding: 10px 20px;
+    border: 2px solid var(--color-gold);
+    opacity: 0; /* Sembunyikan judul secara default */
+    transform: scale(0.8); 
+    transition: all 0.5s ease;
+}
+
+/* Judul muncul saat hover */
+.kreasi-item:hover h3 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* ======================================= */
+/* 5. ARTIKEL SECTION - DITINGKATKAN */
+/* ======================================= */
+#artikel {
+    background-color: var(--color-dark-navy);
+    color: var(--color-light);
+    padding: 90px 0;
+}
+
+#artikel .wrapper {
+    padding: 0 40px;
+}
+
+#artikel .section-title {
+    color: var(--color-gold); /* Ubah warna judul section */
+    padding-bottom: 36px;
+}
+
+#artikel .section-subtitle {
+    color: var(--color-light);
+    opacity: 0.8;
+}
+
+/* GANTI .article-list dengan ini */
+.article-list-grid {
+    display: grid;
+    /* Membuat dua kolom: 1 kolom besar (2/3) dan 1 kolom kecil (1/3) */
+    grid-template-columns: 2fr 1fr; 
+    gap: 40px; /* Jarak yang nyaman antar dua kolom utama */
+    margin-bottom: 40px;
+}
+
+/* Styling untuk ARTIKEL UTAMA/BESAR (Kiri) */
+.artikel-card.main-article {
+    /* Tambahkan tinggi agar menonjol */
+    height: 100%; 
+    padding: 40px; /* Padding lebih besar */
+}
+
+.artikel-card.main-article h3 {
+    font-size: 2em; /* Judul artikel utama lebih besar */
+    margin-bottom: 20px;
+}
+
+.artikel-card.main-article p {
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+/* Container untuk ARTIKEL SISI (Kanan) */
+.side-articles {
+    display: flex;
+    flex-direction: column; /* Menumpuk artikel kecil secara vertikal */
+    gap: 20px; /* Jarak antar artikel kecil */
+}
+
+/* Styling untuk ARTIKEL KECIL */
+.artikel-card.side-card {
+    flex: 1; /* Pastikan setiap card memiliki tinggi yang sama di dalam side-articles */
+    padding: 20px; 
+}
+
+.artikel-card.side-card h3 {
+    font-size: 1.2em; /* Judul artikel kecil lebih standar */
+    line-height: 1.3;
+}
+
+
+/* RESPONSIVE: Ubah menjadi tumpukan di layar kecil */
+@media (max-width: 900px) {
+    .article-list-grid {
+        /* Kembalikan ke 1 kolom tumpuk */
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+    
+    .artikel-card.main-article {
+        padding: 30px; /* Kurangi padding di mobile */
+    }
+}
+
+.artikel-card {
+    background-color: #2c425e; 
+    padding: 30px; 
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.artikel-card:hover {
+    background-color: #34495e;
+    transform: translateY(-5px); /* Efek lift-up saat hover */
+    box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+}
+
+.artikel-card h3 {
+    color: var(--color-gold);
+    margin-bottom: 12px;
+    font-size: 1.4em;
+}
+
+.read-more {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--color-accent); 
+    border-bottom: 2px dotted var(--color-accent); 
+    transition: color 0.3s;
+}
+
+.read-more:hover {
+    color: var(--color-gold); 
+}
+
+/* Fix spacing section Artikel */
+#artikel .article-section-wrapper {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 0 40px; /* Tambah jarak kiri kanan */
+}
+
+/* --- BUTTON UNTUK ARTIKEL SECTION --- */
+
+.center-button-area {
+    /* Membuat konten (tombol) berada di tengah horizontal */
+    text-align: center;
+    margin-top: 30px; /* Jarak dari daftar artikel di atasnya */
+}
+
+.cta-button-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    
+    /* Menggunakan warna aksen dari variabel yang ada */
+    background-color: transparent; 
+    color: var(--color-gold); 
+    border: 2px solid var(--color-gold);
+    
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1em;
+    text-transform: uppercase;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.cta-button-secondary:hover {
+    /* Efek hover: latar belakang mengisi dengan warna aksen */
+    background-color: var(--color-gold);
+    color: var(--color-dark-navy); /* Teks berubah menjadi warna gelap */
+    box-shadow: 0 4px 15px rgba(255, 199, 44, 0.4);
+}
+
+/* ======================================= */
+/* 6. TENTANG KAMI - DITINGKATKAN */
+/* ======================================= */
+
+#tentang {
+    background-color: var(--color-light); /* Latar belakang section tetap terang */
+}
+
+/* Container utama untuk layout 2 kolom (Foto & Teks) */
+.about-container {
+    display: flex; /* Menggunakan Flexbox */
+    gap: 40px;
+    align-items: center;
+    
+    /* Box besar di tengah, mirip dengan about-info-box lama, tapi lebih besar */
+    background-color: var(--color-dark-navy);
+    color: var(--color-light);
+    padding: 50px;
+    border-radius: 12px;
+    max-width: 1000px; /* Batas lebar kotak */
+    margin: 40px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Area Gambar (Kolom Kiri) */
+.about-image {
+    flex: 1; /* Ambil proporsi 1 bagian */
+    min-width: 300px; /* Lebar minimum agar gambar tidak terlalu kecil */
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 400px; /* Tinggi tetap */
+    border-radius: 8px;
+    
+    /* GANTI URL INI DENGAN FOTO EKSTRAKURIKULER ANDA */
+    background: url('mcc2.jpeg') no-repeat center center/cover;
+    
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Area Teks (Kolom Kanan) */
+.about-info-content {
+    flex: 2; /* Ambil proporsi 2 bagian, agar teks lebih dominan */
+}
+
+.about-info-content h3 {
+    font-size: 2.2em;
+    color: var(--color-gold); /* Judul di dalam box menggunakan warna emas */
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.description-text {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+/* Grid untuk Detail Kontak/Statistik */
+.stats-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Garis pemisah tipis */
+}
+
+.stats-grid h4 {
+    color: var(--color-accent); /* Menggunakan warna merah untuk label */
+    font-size: 0.9em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.stats-grid p {
+    font-weight: 600;
+    font-size: 1.0em;
+}
+
+/* Tombol Instagram */
+.instagram-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    background-color: var(--color-accent); /* Menggunakan warna merah */
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.instagram-button .icon-ig {
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+.instagram-button:hover {
+    background-color: var(--color-gold); /* Hover ke warna emas */
+    color: var(--color-dark-navy);
+    transform: translateY(-2px);
+}
+
+/* Media Query untuk Responsif */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column; /* Ubah menjadi tumpukan di layar kecil */
+        padding: 40px 30px;
+    }
+    
+    .about-image {
+        min-width: 100%; /* Gambar ambil penuh lebar */
+        order: -1; /* Pindahkan gambar ke atas */
+    }
+    
+    .image-placeholder {
+        height: 250px; /* Kurangi tinggi gambar di mobile */
+    }
+    
+    .stats-grid {
+        flex-wrap: wrap;
+    }
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); 
+}
+
+.stats-grid h4 {
+    color: var(--color-accent); 
+    font-size: 0.9em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.stats-grid p {
+    font-weight: 600;
+    font-size: 1.0em;
+}
+
+/* ======================================= */
+/* 7. FOOTER - DITINGKATKAN */
+/* ======================================= */
+
+.main-footer {
+    background-color: var(--color-bg-dark);
+    color: var(--color-light);
+    padding: 50px 0 0; /* Padding atas diperbesar, bawah dipindahkan ke copyright-area */
+    font-size: 1em;
+}
+
+.footer-inner {
+    display: flex; /* Mengaktifkan tata letak 3 kolom */
+    justify-content: space-between; /* Memberi jarak antar kolom */
+    gap: 40px; /* Jarak antar kolom */
+    text-align: left; /* Teks di dalam kolom rata kiri */
+    padding-bottom: 30px; /* Jarak sebelum garis copyright */
+}
+
+.footer-col {
+    flex: 1; /* Setiap kolom memiliki porsi yang sama */
+    min-width: 200px;
+}
+
+.footer-col h3.logo {
+    color: var(--color-gold);
+    font-size: 2em;
+    font-weight: 800;
+    margin-bottom: -50px;
+}
+
+.footer-col h4 {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    color: var(--color-gold);
+    border-bottom: 2px solid var(--color-accent);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* List Navigasi */
+.footer-nav ul {
+    list-style: none;
+}
+
+.footer-nav ul li a {
+    color: var(--color-light);
+    text-decoration: none;
+    line-height: 2.2; /* Jarak baris yang nyaman */
+    transition: color 0.3s;
+}
+
+.footer-nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+/* Kontak & Sosial Media */
+.footer-contact p {
+    margin-bottom: 15px;
+}
+
+/* Styling untuk Logo di Footer */
+.footer-logo-link {
+    display: block;
+    margin-bottom: 10px; /* Jarak antara logo dan paragraf di bawahnya */
+    line-height: 0;
+}
+
+.footer-logo-image {
+    height: 50px; /* Atur tinggi logo footer, sedikit lebih besar dari navbar */
+    width: auto;
+    /* Jika logo berwarna gelap dan footer berwarna gelap, Anda mungkin perlu 
+       menambahkan filter atau menggunakan logo versi terang */
+}
+
+/* Optional: Jika h3.logo sebelumnya memiliki styling khusus */
+.footer-col h3.logo {
+    display: none; /* Menyembunyikan teks lama jika masih ada styling dari h3 */
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-links a {
+    color: var(--color-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-links a i {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+.social-links a:hover {
+    color: var(--color-gold);
+}
+
+/* Area Copyright di bawah */
+.copyright-area {
+    text-align: center;
+    padding: 20px 40px;
+    background-color: #0b0b0b; /* Warna sedikit lebih gelap dari --color-bg-dark */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsif untuk footer */
+@media (max-width: 768px) {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+        padding-bottom: 20px;
+        border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    }
+    
+    .footer-col:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-col h4 {
+        margin-bottom: 15px;
+        border-bottom: none;
+    }
+    
+    .social-links {
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* ======================================= */
+/* RESPONSIVE - DITINGKATKAN */
+/* ======================================= */
+@media (max-width: 768px) {
+    /* Mengurangi padding samping agar lebih banyak ruang pada layar kecil */
+    .wrapper, .nav-inner, .kreasi-grid {
+        padding: 0 20px;
+    }
+    
+    .hero-section {
+        min-height: 70vh;
+        padding: 0 20px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5em; /* Disesuaikan untuk mobile */
+        text-align: left;
+    }
+    
+    .tagline {
+        font-size: 1.2em;
+    }
+    
+    .main-nav ul {
+        flex-direction: column;
+        gap: 15px; 
+        padding-top: 15px;
+    }
+    
+    .nav-inner {
+        flex-direction: column; 
+        align-items: flex-start;
+    }
+    
+    /* Perbaikan spacing section Artikel di mobile */
+    #artikel .wrapper {
+        padding: 0 20px;
+    }
+}
+
+/* ======================================= */
+/* 8. PUISI SECTION */
+/* ======================================= */
+
+.puisi-section {
+    background-color: var(--color-light); /* Latar terang */
+    padding: 90px 0;
+}
+
+.puisi-grid {
+    display: grid;
+    /* Grid 3 kolom, minimal lebar 300px per kolom */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; 
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.puisi-card {
+    background-color: #ffffff; /* Putih bersih */
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.puisi-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    /* Garis tipis aksen di atas saat hover */
+    border-top: 5px solid var(--color-accent); 
+    border-bottom: 1px solid var(--color-accent);
+}
+
+.puisi-card h3 {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--color-dark-navy);
+    margin-bottom: 8px;
+}
+
+.puisi-card .author {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 10px;
+}
+
+.puisi-card .excerpt {
+    margin-bottom: 20px;
+}
+
+.puisi-card .excerpt p {
+    color: #555;
+    line-height: 1.6;
+    height: 60px; /* Batasi tinggi untuk pratinjau */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ======================================= */
+/* 9. CERPEN SECTION */
+/* ======================================= */
+
+.cerpen-section {
+    background-color: #fcfcfc; /* Warna putih off-white yang sedikit berbeda */
+    padding: 90px 0;
+}
+
+.cerpen-grid {
+    display: grid;
+    /* Tetap 3 kolom untuk konsistensi */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; 
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.cerpen-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Bayangan yang sangat subtle */
+    transition: transform 0.3s ease, border 0.3s ease;
+}
+
+.cerpen-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    /* Garis tipis aksen di bawah saat hover */
+    border-bottom: 5px solid var(--color-gold); 
+    border-top: 1px solid var(--color-gold);
+}
+
+.cerpen-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.cerpen-card .genre {
+    color: var(--color-accent); /* Aksen Merah untuk genre */
+    font-weight: 700;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.cerpen-card .reading-time {
+    color: #777;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.cerpen-card h3 {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: var(--color-dark-navy);
+    margin-bottom: 8px;
+}
+
+.cerpen-card .author {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.cerpen-card .excerpt {
+    margin-bottom: 20px;
+}
+
+.cerpen-card .excerpt p {
+    color: #555;
+    line-height: 1.6;
+    height: 60px; /* Batasi tinggi untuk pratinjau */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ======================================= */
+/* 10. RESENSI BUKU SECTION */
+/* ======================================= */
+
+.resensi-section {
+    background-color: var(--color-light); 
+    padding: 90px 0;
+}
+
+.resensi-grid {
+    display: grid;
+    /* Grid 3 kolom, minimal lebar 300px per kolom */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; 
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.resensi-card {
+    background-color: #ffffff; 
+    border-radius: 8px;
+    box-shadow: var(--shadow-subtle);
+    overflow: hidden; /* Penting untuk cover buku */
+    display: flex; /* Menggunakan flex untuk cover dan konten */
+    min-height: 250px; /* Tinggi minimum agar card terlihat rapi */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resensi-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-left: 5px solid var(--color-accent); /* Aksen Merah di kiri */
+}
+
+/* Area Cover Buku */
+.book-cover {
+    width: 120px; /* Lebar cover buku */
+    min-width: 120px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Tambahkan bayangan di sebelah kanan cover */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+}
+
+/* Area Konten Resensi */
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--color-dark-navy);
+    margin-bottom: 5px;
+}
+
+.card-content .author,
+.card-content .reviewer {
+    font-size: 0.9em;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* Rating Bintang */
+.rating {
+    margin: 15px 0;
+    color: var(--color-gold); /* Warna Bintang */
+}
+
+.rating i {
+    font-size: 1em;
+}
+
+.rating .score {
+    color: var(--color-dark-navy);
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.resensi-card .read-more {
+    font-size: 0.95em;
+}
+
+/* Responsif: Tumpuk konten jika layar terlalu kecil */
+@media (max-width: 480px) {
+    .resensi-card {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .book-cover {
+        width: 100%;
+        height: 200px; /* Tinggi cover di mobile */
+    }
+}
+
+/* ======================================= */
+/* 11. MODAL POP-UP (COMING SOON) */
+/* ======================================= */
+
+.modal {
+    display: none; /* Default: Sembunyikan modal */
+    position: fixed; /* Tetap di viewport saat di-scroll */
+    z-index: 2000; /* Harus di atas navbar dan semua elemen lain */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* Latar belakang gelap transparan */
+    animation: fadeInModal 0.3s ease-out;
+}
+
+/* Kotak Konten Modal */
+.modal-content {
+    background-color: var(--color-light);
+    margin: 15% auto; /* Tengah vertikal dan horizontal */
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: var(--color-accent);
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--color-gold);
+    padding-bottom: 10px;
+}
+
+.modal-content p {
+    color: var(--color-dark-navy);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.modal-slogan {
+    font-weight: 700;
+    color: var(--color-gold);
+}
+
+/* Tombol Tutup (X) */
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Animasi Fade In untuk Modal */
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
